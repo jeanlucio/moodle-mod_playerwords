@@ -168,7 +168,9 @@ if (optional_param('generateai', 0, PARAM_BOOL)) {
                 $notificationtype = 'warning';
             }
         } catch (\moodle_exception $e) {
-            $notification = get_string('aigenerateerror', 'mod_playerwords');
+            $notification = $e->errorcode === 'error_aipolicy'
+                ? $e->getMessage()
+                : get_string('aigenerateerror', 'mod_playerwords');
             $notificationtype = 'error';
         }
     }
@@ -265,6 +267,10 @@ $PAGE->set_url('/mod/playerwords/managewords.php', ['id' => $cm->id]);
 $PAGE->set_title(get_string('managewordslabel', 'mod_playerwords'));
 $PAGE->set_heading($course->fullname);
 $PAGE->set_pagelayout('incourse');
+// The AI form asks for the site's AI usage policy before its first request.
+$PAGE->requires->js_call_amd('mod_playerwords/ai_policy', 'init', [
+    \mod_playerwords\local\ai_policy::agreed((int) $USER->id),
+]);
 $PAGE->requires->js_call_amd('mod_playerwords/managewords', 'init');
 
 $templatecontext = [
