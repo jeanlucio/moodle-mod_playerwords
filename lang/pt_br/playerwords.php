@@ -27,6 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['actionscolumnlabel'] = 'Ações';
 $string['activewordscount'] = 'Palavras ativas neste jogo: {$a}.';
 $string['addwordbutton'] = 'Adicionar palavra';
+$string['aidisabledincourse'] = 'As ferramentas de IA estão desativadas neste curso.';
 $string['aigeneratebutton'] = 'Gerar com IA';
 $string['aigeneratecount'] = 'Quantidade de palavras';
 $string['aigeneratecounthint'] = 'Quantidades maiores podem demorar mais: o sistema faz várias chamadas de IA em sequência para completar o pedido.';

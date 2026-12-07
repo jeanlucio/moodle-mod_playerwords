@@ -21,7 +21,9 @@ Moodle (`core_ai`), que roteia para o provedor configurado pelo administrador do
 PlayerWords nunca contata um provedor de IA diretamente; a requisição e sua
 divulgação/consentimento são de responsabilidade exclusiva do `local_aihub` ou do `core_ai`. Se
 nenhum dos dois estiver instalado ou configurado, a fonte de palavras por IA fica indisponível e
-todas as outras funcionalidades continuam funcionando normalmente.
+todas as outras funcionalidades continuam funcionando normalmente. Num curso (ou atividade) com a
+opção "Permitir ferramentas de IA para este curso" desligada (Moodle 5.1+), a geração não é oferecida e nada é
+enviado a fonte nenhuma, o AI Hub incluído.
 
 * **Custo:** Nenhum é exigido pelo próprio PlayerWords. Se usada, qualquer custo é o que o
   provedor cobrar através de uma chave BYOK no `local_aihub`, ou nenhum custo via um provedor

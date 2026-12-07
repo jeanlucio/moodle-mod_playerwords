@@ -14,29 +14,33 @@ matrix (Moodle 4.5 → 5.x, PostgreSQL & MariaDB).
 | `lib_grant_potential_test.php` | 6 |
 | `lib_reset_userdata_test.php` | 4 |
 | `lib_supports_test.php` | 2 |
-| `completion/custom_completion_test.php` | 7 |
+| `completion/custom_completion_test.php` | 8 |
 | `privacy/provider_test.php` | 30 |
-| `lib_update_grades_test.php` | 2 |
-| `mod_form_test.php` | 3 |
+| `lib_update_grades_test.php` | 10 |
+| `mod_form_test.php` | 4 |
 | `lib_grade_item_update_test.php` | 2 |
-| **Subtotal** | **66** |
+| `db_upgrade_test.php` | 3 |
+| `uninstall_test.php` | 2 |
+| **Subtotal** | **81** |
 
 ### Local Business-Logic Tests (`tests/local/`)
 
 | Test file | Cases |
 |-----------|------:|
-| `ai_word_generator_test.php` | 17 |
+| `ai_word_generator_test.php` | 18 |
+| `ai_course_switch_test.php` | 2 |
+| `ai_policy_test.php` | 4 |
 | `attempts_history_service_test.php` | 23 |
 | `gameplay_service_test.php` | 20 |
-| `hud_service_test.php` | 28 |
+| `hud_service_test.php` | 30 |
 | `intro_service_test.php` | 5 |
 | `ranking_service_test.php` | 9 |
-| `round_presenter_test.php` | 46 |
+| `round_presenter_test.php` | 47 |
 | `round_service_test.php` | 61 |
 | `view_page_service_test.php` | 22 |
 | `word_normalizer_test.php` | 16 |
 | `words_repository_test.php` | 65 |
-| **Subtotal** | **312** |
+| **Subtotal** | **322** |
 
 ### Web Services Tests (`tests/external/`)
 
@@ -51,7 +55,7 @@ matrix (Moodle 4.5 → 5.x, PostgreSQL & MariaDB).
 | `submit_guess_test.php` | 10 |
 | **Subtotal** | **47** |
 
-| **Grand Total** | **425** |
+| **Grand Total** | **450** |
 
 ```bash
 vendor/bin/phpunit --testsuite mod_playerwords
