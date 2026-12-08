@@ -48,6 +48,7 @@ use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 use mod_playerwords\local\intro_service;
+use mod_playerwords\local\ranking_preferences;
 
 /**
  * Privacy provider implementation.
@@ -93,22 +94,32 @@ class provider implements
             intro_service::get_preference_name(),
             'privacy:metadata:preference:seenintro'
         );
+        $collection->add_user_preference(
+            ranking_preferences::PREFERENCE,
+            'privacy:metadata:preference:rankinganonymous'
+        );
 
         return $collection;
     }
 
     #[\Override]
     public static function export_user_preferences(int $userid): void {
-        if (!intro_service::has_seen_intro($userid)) {
-            return;
+        if (intro_service::has_seen_intro($userid)) {
+            writer::export_user_preference(
+                'mod_playerwords',
+                intro_service::get_preference_name(),
+                transform::yesno(true),
+                get_string('privacy:metadata:preference:seenintro', 'mod_playerwords')
+            );
         }
-
-        writer::export_user_preference(
-            'mod_playerwords',
-            intro_service::get_preference_name(),
-            transform::yesno(true),
-            get_string('privacy:metadata:preference:seenintro', 'mod_playerwords')
-        );
+        if (ranking_preferences::has_choice($userid)) {
+            writer::export_user_preference(
+                'mod_playerwords',
+                ranking_preferences::PREFERENCE,
+                transform::yesno(ranking_preferences::is_anonymous($userid)),
+                get_string('privacy:metadata:preference:rankinganonymous', 'mod_playerwords')
+            );
+        }
     }
 
     #[\Override]

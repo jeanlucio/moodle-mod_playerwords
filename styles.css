@@ -599,6 +599,14 @@ html body.path-mod-playerwords #region-main a.pw-toolbar-btn {
     padding-block: 0.125rem;
 }
 
+.path-mod-playerwords .pw-ranking-notice-actions,
+.path-mod-playerwords .pw-ranking-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 .path-mod-playerwords .pw-fragmented-concept-icon {
     color: var(--warning, #ffc107);
     margin-inline-start: 0.35rem;

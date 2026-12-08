@@ -127,7 +127,8 @@
         "rankinghasoutsider": false,
         "rankingoutsiderrow": null,
         "rankingempty": false,
-        "rankingemptylabel": "No rounds completed yet."
+        "rankingemptylabel": "No rounds completed yet.",
+        "showrankingnotice": false
     }
 }}
 {{!
@@ -151,6 +152,9 @@
         {{> mod_playerwords/words_status_ok}}
     {{/hasinactivewords}}
 {{/showwordsstatus}}
+{{#showrankingnotice}}
+    {{> mod_playerwords/ranking_notice}}
+{{/showrankingnotice}}
 
 <div class="mod-playerwords-game">
     <div class="pw-header">

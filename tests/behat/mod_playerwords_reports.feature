@@ -139,3 +139,37 @@ Feature: PlayerWords attempt history and ranking
     Then I should see "Ranking"
     And I should see "Ties are broken by fewer attempts used on average"
     And "tr.pw-ranking-you" "css_element" should exist
+
+  Scenario: A student is told once about the ranking and can stay anonymous to classmates
+    Given the following "users" exist:
+      | username | firstname | lastname | email                |
+      | student2 | Student   | Two      | student2@example.com |
+    And the following "course enrolments" exist:
+      | user     | course | role    |
+      | student2 | C1     | student |
+    And "student2" has already seen the playerwords intro
+    And the following "activities" exist:
+      | activity    | course | name         | min_length | max_length | show_ranking |
+      | playerwords | C1     | Word Ranking | 5          | 5          | 1            |
+    And the following PlayerWords words exist in activity "Word Ranking":
+      | word  |
+      | codar |
+    And the following PlayerWords attempts exist in activity "Word Ranking":
+      | user     | word  | rankingpoints |
+      | student1 | codar | 100.00        |
+      | student2 | codar | 50.00         |
+    And I log in as "student1"
+    When I am on the "Word Ranking" "playerwords activity" page
+    Then I should see "You are now in the ranking of this activity"
+    And I press "Stay anonymous"
+    And I should not see "You are now in the ranking of this activity"
+    And I click on "a.pw-toolbar-btn[title=\"Top 5\"]" "css_element"
+    And I should see "Your classmates see you as \"Anonymous student\""
+    And I should see "Student One"
+    And I log out
+    And I log in as "student2"
+    And I am on the "Word Ranking" "playerwords activity" page
+    And I should see "You are now in the ranking of this activity"
+    And I click on "a.pw-toolbar-btn[title=\"Top 5\"]" "css_element"
+    And I should see "Anonymous student"
+    And I should not see "Student One"

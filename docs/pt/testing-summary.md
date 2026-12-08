@@ -15,13 +15,13 @@ matriz completa (Moodle 4.5 → 5.x, PostgreSQL e MariaDB).
 | `lib_reset_userdata_test.php` | 4 |
 | `lib_supports_test.php` | 2 |
 | `completion/custom_completion_test.php` | 8 |
-| `privacy/provider_test.php` | 30 |
+| `privacy/provider_test.php` | 31 |
 | `lib_update_grades_test.php` | 10 |
 | `mod_form_test.php` | 4 |
 | `lib_grade_item_update_test.php` | 2 |
 | `db_upgrade_test.php` | 3 |
 | `uninstall_test.php` | 2 |
-| **Subtotal** | **81** |
+| **Subtotal** | **82** |
 
 ### Testes de Lógica de Negócio (`tests/local/`)
 
@@ -34,13 +34,14 @@ matriz completa (Moodle 4.5 → 5.x, PostgreSQL e MariaDB).
 | `gameplay_service_test.php` | 20 |
 | `hud_service_test.php` | 30 |
 | `intro_service_test.php` | 5 |
-| `ranking_service_test.php` | 9 |
+| `ranking_preferences_test.php` | 4 |
+| `ranking_service_test.php` | 13 |
 | `round_presenter_test.php` | 47 |
 | `round_service_test.php` | 61 |
-| `view_page_service_test.php` | 22 |
+| `view_page_service_test.php` | 27 |
 | `word_normalizer_test.php` | 16 |
 | `words_repository_test.php` | 65 |
-| **Subtotal** | **322** |
+| **Subtotal** | **335** |
 
 ### Testes de Web Services (`tests/external/`)
 
@@ -55,7 +56,7 @@ matriz completa (Moodle 4.5 → 5.x, PostgreSQL e MariaDB).
 | `submit_guess_test.php` | 10 |
 | **Subtotal** | **47** |
 
-| **Total Geral** | **450** |
+| **Total Geral** | **464** |
 
 ```bash
 vendor/bin/phpunit --testsuite mod_playerwords
@@ -70,9 +71,9 @@ vendor/bin/phpunit --testsuite mod_playerwords
 | `mod_playerwords_smoke.feature` | 1 |
 | `mod_playerwords_gameplay.feature` | 7 |
 | `mod_playerwords_playerhud.feature` | 4 |
-| `mod_playerwords_reports.feature` | 5 |
+| `mod_playerwords_reports.feature` | 6 |
 | `mod_playerwords_settings.feature` | 4 |
 | `mod_playerwords_toolbar.feature` | 9 |
-| **Subtotal** | **30** |
+| **Subtotal** | **31** |
 
 [Ver o detalhamento completo de cada teste e a tabela de cobertura →]({{ '/testing-pt.html' | relative_url }})

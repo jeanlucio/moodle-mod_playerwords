@@ -59,6 +59,8 @@ class view_page_service {
             intro_service::mark_intro_seen($userid);
         }
 
+        $rankingnotice = self::build_ranking_notice_context($cm, $instance, $context, $userid);
+
         $state = round_service::load_state((int)$cm->id, $userid);
 
         if ((int)$state['wordid'] === 0 || !empty($state['finished'])) {
@@ -76,7 +78,7 @@ class view_page_service {
                     $userid
                 );
                 return [
-                    'templatecontext'      => $templatectx,
+                    'templatecontext'      => $templatectx + $rankingnotice,
                     'cooldownuntil'        => round_service::compute_cooldown_until($instance, $userid),
                     'timeleft'             => 0,
                     'timertotal'           => 0,
@@ -100,7 +102,7 @@ class view_page_service {
                 // way it does once a round genuinely finishes.
                 $templatectx['roundfinished'] = true;
                 return [
-                    'templatecontext'      => $templatectx,
+                    'templatecontext'      => $templatectx + $rankingnotice,
                     'cooldownuntil'        => 0,
                     'timeleft'             => 0,
                     'timertotal'           => 0,
@@ -127,11 +129,48 @@ class view_page_service {
         );
 
         return [
-            'templatecontext'      => $templatecontext,
+            'templatecontext'      => $templatecontext + $rankingnotice,
             'cooldownuntil'        => round_service::compute_cooldown_until($instance, $userid),
             'timeleft'             => (int)($templatecontext['timeleft'] ?? 0),
             'timertotal'           => (int)$instance->timer_seconds,
             'shouldautoshowintro'  => $shouldautoshowintro,
+        ];
+    }
+
+    /**
+     * Builds the notice that tells a student they are in the class ranking, shown once: the first time they load the
+     * game after finishing a round in an activity with the ranking on. Until then they are anonymous to their
+     * classmates. Showing it records that they keep their name, so it never shows twice even if the page fails to
+     * finish rendering; the notice itself offers to stay anonymous instead.
+     *
+     * @param \stdClass $cm Course module.
+     * @param \stdClass $instance Activity instance.
+     * @param context_module $context Module context.
+     * @param int $userid Current user id.
+     * @return array
+     */
+    private static function build_ranking_notice_context(
+        \stdClass $cm,
+        \stdClass $instance,
+        context_module $context,
+        int $userid
+    ): array {
+        $show = !empty($instance->show_ranking)
+            && !ranking_preferences::has_choice($userid)
+            && ranking_service::is_ranked($instance, $context, $userid);
+        if (!$show) {
+            return ['showrankingnotice' => false];
+        }
+        ranking_preferences::set_anonymous($userid, false);
+
+        return [
+            'showrankingnotice' => true,
+            'rankingnoticetext' => get_string('rankingnotice', 'mod_playerwords'),
+            'rankingnoticehide' => get_string('rankingnotice_hide', 'mod_playerwords'),
+            'rankingnoticeok' => get_string('rankingnotice_ok', 'mod_playerwords'),
+            'rankingnoticeaction' => (new moodle_url('/mod/playerwords/ranking.php'))->out(false),
+            'rankingnoticecmid' => (int)$cm->id,
+            'rankingnoticesesskey' => sesskey(),
         ];
     }
 
