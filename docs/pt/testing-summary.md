@@ -9,6 +9,7 @@ matriz completa (Moodle 4.5 → 5.x, PostgreSQL e MariaDB).
 
 | Arquivo de teste | Casos |
 |-----------------|------:|
+| `ai_notice_test.php` | 1 |
 | `backup_restore_test.php` | 6 |
 | `cross_instance_security_test.php` | 4 |
 | `lib_grant_potential_test.php` | 6 |
@@ -21,7 +22,7 @@ matriz completa (Moodle 4.5 → 5.x, PostgreSQL e MariaDB).
 | `lib_grade_item_update_test.php` | 2 |
 | `db_upgrade_test.php` | 3 |
 | `uninstall_test.php` | 2 |
-| **Subtotal** | **82** |
+| **Subtotal** | **83** |
 
 ### Testes de Lógica de Negócio (`tests/local/`)
 
@@ -56,7 +57,7 @@ matriz completa (Moodle 4.5 → 5.x, PostgreSQL e MariaDB).
 | `submit_guess_test.php` | 10 |
 | **Subtotal** | **47** |
 
-| **Total Geral** | **464** |
+| **Total Geral** | **465** |
 
 ```bash
 vendor/bin/phpunit --testsuite mod_playerwords

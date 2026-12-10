@@ -227,8 +227,12 @@
                 id="playerwords-aitopic"
                 name="aitopic"
                 class="form-control"
+                aria-describedby="playerwords-ai-notice"
                 required
             >
+            <p class="alert alert-info py-1 px-2 small mt-2 mb-0" role="note" id="playerwords-ai-notice">
+                {{#str}} ai_privacy_notice, mod_playerwords {{/str}}
+            </p>
 
             <label for="playerwords-aicount" class="form-label mt-2">{{aigeneratecount}}</label>
             <input

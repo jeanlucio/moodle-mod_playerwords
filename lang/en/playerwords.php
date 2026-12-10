@@ -27,6 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['actionscolumnlabel'] = 'Actions';
 $string['activewordscount'] = 'Active words in this game: {$a}.';
 $string['addwordbutton'] = 'Add word';
+$string['ai_privacy_notice'] = 'What you type here is sent to an AI provider. Do not include personal data of students.';
 $string['aidisabledincourse'] = 'The AI tools are turned off in this course.';
 $string['aigeneratebutton'] = 'Generate with AI';
 $string['aigeneratecount'] = 'Number of words';

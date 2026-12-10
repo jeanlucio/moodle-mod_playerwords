@@ -9,6 +9,7 @@ matrix (Moodle 4.5 → 5.x, PostgreSQL & MariaDB).
 
 | Test file | Cases |
 |-----------|------:|
+| `ai_notice_test.php` | 1 |
 | `backup_restore_test.php` | 6 |
 | `cross_instance_security_test.php` | 4 |
 | `lib_grant_potential_test.php` | 6 |
@@ -21,7 +22,7 @@ matrix (Moodle 4.5 → 5.x, PostgreSQL & MariaDB).
 | `lib_grade_item_update_test.php` | 2 |
 | `db_upgrade_test.php` | 3 |
 | `uninstall_test.php` | 2 |
-| **Subtotal** | **82** |
+| **Subtotal** | **83** |
 
 ### Local Business-Logic Tests (`tests/local/`)
 
@@ -56,7 +57,7 @@ matrix (Moodle 4.5 → 5.x, PostgreSQL & MariaDB).
 | `submit_guess_test.php` | 10 |
 | **Subtotal** | **47** |
 
-| **Grand Total** | **464** |
+| **Grand Total** | **465** |
 
 ```bash
 vendor/bin/phpunit --testsuite mod_playerwords

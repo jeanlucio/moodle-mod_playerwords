@@ -97,7 +97,7 @@ A atividade integra-se com o **Glossário** do curso (palavras e definições s�
 
 Baseado na **prática de recuperação** e na **repetição espaçada** — técnicas com boa evidência de eficácia para retenção de longo prazo — transforma a revisão de vocabulário em recuperação ativa da memória em vez de leitura passiva.
 
-📚 **[Documentação completa](https://jeanlucio.github.io/moodle-mod_playerwords/pt.html)** — funcionalidades, finalidade educacional, ecossistema PlayerGames, guia de uso, modelo de nota e ranking, a suíte completa de 464 testes PHPUnit (90% de cobertura de linhas) mais uma suíte Behat de 31 cenários, e detalhes de segurança.
+📚 **[Documentação completa](https://jeanlucio.github.io/moodle-mod_playerwords/pt.html)** — funcionalidades, finalidade educacional, ecossistema PlayerGames, guia de uso, modelo de nota e ranking, a suíte completa de 465 testes PHPUnit (90% de cobertura de linhas) mais uma suíte Behat de 31 cenários, e detalhes de segurança.
 
 ### 🔒 Divulgação de Serviço de Terceiros
 

@@ -9,6 +9,7 @@ matriz completa (Moodle 4.5 → 5.x, PostgreSQL e MariaDB).
 
 | Arquivo de teste | Casos | O que é coberto |
 |-----------------|------:|----------------|
+| `ai_notice_test.php` | 1 | Todo formulário de geração por IA mostra o aviso de privacidade de IA e liga a ele os campos enviados à IA |
 | `backup_restore_test.php` | 6 | Duplicar uma atividade copia suas palavras, renomeia a cópia, reconstrói o cache do curso, e não cria um item de nota duplicado — teste de regressão para a ausência de `prepare_activity_structure()`; uma referência a item do PlayerHUD sobrevive intacta a um "Duplicar atividade" no mesmo curso (o bloco nunca faz parte desse backup mais estreito); um backup/restauração de curso completo pra um curso novo remapeia a referência pro id novo do item, via o mapeamento `playerhud_item` que o próprio passo de restauração do block_playerhud registra; uma referência a item de outro curso é descartada em vez de manter apontando pro curso errado — contra o `backup_controller`/`restore_controller` real, não um atalho simulado; um backup/restauração de curso completo preserva os modos de pontuação de nota/ranking e tanto `score` quanto `rankingpoints` de uma tentativa terminada |
 | `cross_instance_security_test.php` | 4 | Estado de sessão, busca de palavra por id, registros de tentativa e a consulta do "registro de tentativas" nunca vazam entre duas instâncias diferentes da atividade, mesmo para o mesmo estudante no mesmo curso |
 | `lib_grant_potential_test.php` | 6 | O callback `playerhud_grant_potential` descoberto pelo teto de "Total XP no jogo" do próprio PlayerHUD: vazio pra uma instância de bloco não reconhecida, pra uma atividade sem item de recompensa configurado, e pra uma atividade ilimitada (reflete a mesma regra antifarm da concessão real); uma atividade limitada retorna uma linha no mesmo formato das entradas de item/missão do próprio PlayerHUD (`qtd × rodadas máximas × xp do item`); um item de recompensa pertencente à instância de bloco de outro curso não contribui nada; duas atividades limitadas no mesmo curso contribuem cada uma com sua própria linha |
@@ -21,7 +22,7 @@ matriz completa (Moodle 4.5 → 5.x, PostgreSQL e MariaDB).
 | `lib_grade_item_update_test.php` | 2 | Uma nota de aprovação configurada é realmente aplicada ao item de nota do gradebook, em vez de ser silenciosamente descartada pelo `grade_update()` do core; passar `'reset'` limpa todas as notas registradas contra o item sem excluir o item em si |
 | `db_upgrade_test.php` | 3 | O passo de upgrade que remove um índice que duplica uma chave estrangeira, rodado pelo `xmldb_playerwords_upgrade()` real: uma coluna com dois índices iguais termina com exatamente um, uma coluna sem nenhum ganha o que a chave precisa, e uma coluna com um único índice mantém esse mesmo índice |
 | `uninstall_test.php` | 2 | O gancho de desinstalação apaga só as preferências de usuário com o prefixo do próprio plugin, e não faz nada quando não há nenhuma |
-| **Subtotal** | **82** | |
+| **Subtotal** | **83** | |
 
 ### Testes de Lógica de Negócio (`tests/local/`)
 
@@ -56,7 +57,7 @@ matriz completa (Moodle 4.5 → 5.x, PostgreSQL e MariaDB).
 | `submit_guess_test.php` | 10 | Um chute errado nunca revela a palavra; um chute correto revela só quando termina; um chute perdedor também revela; a capability `mod/playerwords:view` é exigida; `timeleft` reflete os segundos restantes durante a rodada; `timeleft` fica congelado no momento em que a rodada terminou, não no relógio real; um total de ranking fracionado sobrevive à limpeza de retorno da API externa, contra a chamada real da webservice |
 | **Subtotal** | **47** | |
 
-| **Total Geral** | **464** | |
+| **Total Geral** | **465** | |
 
 ```bash
 vendor/bin/phpunit --testsuite mod_playerwords
