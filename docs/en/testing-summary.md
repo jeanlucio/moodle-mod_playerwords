@@ -36,13 +36,13 @@ matrix (Moodle 4.5 → 5.x, PostgreSQL & MariaDB).
 | `hud_service_test.php` | 30 |
 | `intro_service_test.php` | 5 |
 | `ranking_preferences_test.php` | 4 |
-| `ranking_service_test.php` | 13 |
+| `ranking_service_test.php` | 14 |
 | `round_presenter_test.php` | 47 |
 | `round_service_test.php` | 61 |
 | `view_page_service_test.php` | 27 |
 | `word_normalizer_test.php` | 16 |
 | `words_repository_test.php` | 65 |
-| **Subtotal** | **335** |
+| **Subtotal** | **336** |
 
 ### Web Services Tests (`tests/external/`)
 
@@ -57,7 +57,7 @@ matrix (Moodle 4.5 → 5.x, PostgreSQL & MariaDB).
 | `submit_guess_test.php` | 10 |
 | **Subtotal** | **47** |
 
-| **Grand Total** | **465** |
+| **Grand Total** | **466** |
 
 ```bash
 vendor/bin/phpunit --testsuite mod_playerwords
