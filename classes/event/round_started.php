@@ -55,4 +55,10 @@ class round_started extends \core\event\base {
     public static function get_objectid_mapping(): array {
         return ['db' => 'playerwords_words', 'restore' => 'playerwords_words'];
     }
+
+    #[\Override]
+    public static function get_other_mapping(): bool {
+        // The only other value is a count, with nothing to remap.
+        return false;
+    }
 }

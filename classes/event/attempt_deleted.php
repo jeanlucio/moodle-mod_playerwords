@@ -73,4 +73,9 @@ class attempt_deleted extends \core\event\base {
         // for a course restore to remap it onto.
         return ['db' => 'playerwords_attempts', 'restore' => self::NOT_MAPPED];
     }
+
+    #[\Override]
+    public static function get_other_mapping(): array {
+        return ['playerwordsid' => ['db' => 'playerwords', 'restore' => 'playerwords']];
+    }
 }

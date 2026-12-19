@@ -64,4 +64,10 @@ class round_completed extends \core\event\base {
     public static function get_objectid_mapping(): array {
         return ['db' => 'playerwords_attempts', 'restore' => 'playerwords_attempts'];
     }
+
+    #[\Override]
+    public static function get_other_mapping(): array {
+        // The other values are counts, flags and times.
+        return ['wordid' => ['db' => 'playerwords_words', 'restore' => 'playerwords_words']];
+    }
 }
