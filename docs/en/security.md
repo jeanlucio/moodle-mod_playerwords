@@ -1,4 +1,4 @@
-# 🔐 Security & Compliance
+# 🔐 Security & Privacy
 
 * Capability-based access control (`mod/playerwords:view`, `mod/playerwords:addinstance`)
 * `require_sesskey()` protection on all POST actions; AJAX calls are validated by Moodle's `core/ajax` dispatcher
@@ -9,7 +9,7 @@
 * Session round state is isolated per activity instance and per user — a word id or session key from one activity is never accepted by another
 * A wrong guess never leaks the correct word or its definition; the word is only ever revealed once the round has actually finished
 * Moodle External API compliant
-* Privacy API fully implemented (GDPR/LGPD)
+* Privacy API fully implemented
 
 ## 🔒 Third-party Service Disclosure
 

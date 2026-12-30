@@ -1,4 +1,4 @@
-# 🔐 Segurança e Conformidade
+# 🔐 Segurança e Privacidade
 
 * Controle de acesso por capabilities (`mod/playerwords:view`, `mod/playerwords:addinstance`)
 * Proteção com `require_sesskey()` em todas as ações POST; chamadas AJAX são validadas pelo dispatcher `core/ajax` do Moodle
@@ -9,7 +9,7 @@
 * O estado de sessão da rodada é isolado por instância de atividade e por usuário — um id de palavra ou chave de sessão de uma atividade nunca é aceito por outra
 * Um palpite errado nunca vaza a palavra correta nem sua definição; a palavra só é revelada quando a rodada realmente termina
 * Compatível com a API externa do Moodle
-* Privacy API completamente implementada (LGPD/GDPR)
+* Privacy API completamente implementada
 
 ## 🔒 Divulgação de Serviço de Terceiros
 

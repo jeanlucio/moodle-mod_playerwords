@@ -44,7 +44,7 @@ PlayerWords never contacts an AI provider directly.
   PlayerWords; AI generation is entirely opt-in.
 
 Full disclosure:
-[Security & Compliance](https://jeanlucio.github.io/moodle-mod_playerwords/#security).
+[Security & Privacy](https://jeanlucio.github.io/moodle-mod_playerwords/#security).
 
 ### 📦 Requirements
 
@@ -119,7 +119,7 @@ subsistema `core_ai` do Moodle — o PlayerWords nunca contata um provedor de IA
   usar o PlayerWords; a geração por IA é totalmente opcional.
 
 Divulgação completa:
-[Segurança e Conformidade](https://jeanlucio.github.io/moodle-mod_playerwords/pt.html#security).
+[Segurança e Privacidade](https://jeanlucio.github.io/moodle-mod_playerwords/pt.html#security).
 
 ### 📦 Requisitos
 
