@@ -22,6 +22,11 @@ feedback visual em cores e símbolos a cada chute.
 
 <p class="page-hint">👈 Use a barra lateral para pular direto a qualquer seção desta página.</p>
 
+<div class="video-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/CI1G4RB9CEE" title="PlayerWords — Demonstração do plugin para Moodle (Português)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption">🎬 <a href="https://youtu.be/CI1G4RB9CEE" target="_blank" rel="noopener">Assistir no YouTube (Português)</a> · <a href="https://youtu.be/toQr_tvsPro" target="_blank" rel="noopener">Watch in English</a></p>
+
 ---
 
 <span id="features"></span>

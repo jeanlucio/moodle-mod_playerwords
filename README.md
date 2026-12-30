@@ -26,6 +26,8 @@ Designed around **retrieval practice** and **spaced repetition** — well-eviden
 
 📚 **[Full documentation](https://jeanlucio.github.io/moodle-mod_playerwords/)** — features, educational purpose, the PlayerGames ecosystem, usage guide, grading & ranking model, the full 464-case PHPUnit suite (90% line coverage) plus a 31-scenario Behat suite, and security details.
 
+🎬 **[Video walkthrough (YouTube)](https://youtu.be/toQr_tvsPro)** — 2.5-minute overview of the plugin ([also in Portuguese](https://youtu.be/CI1G4RB9CEE)).
+
 ### 🔒 Third-party Service Disclosure
 
 AI word generation is **optional** and disabled by default. When used, the activity topic
@@ -98,6 +100,8 @@ A atividade integra-se com o **Glossário** do curso (palavras e definições s�
 Baseado na **prática de recuperação** e na **repetição espaçada** — técnicas com boa evidência de eficácia para retenção de longo prazo — transforma a revisão de vocabulário em recuperação ativa da memória em vez de leitura passiva.
 
 📚 **[Documentação completa](https://jeanlucio.github.io/moodle-mod_playerwords/pt.html)** — funcionalidades, finalidade educacional, ecossistema PlayerGames, guia de uso, modelo de nota e ranking, a suíte completa de 466 testes PHPUnit (90% de cobertura de linhas) mais uma suíte Behat de 31 cenários, e detalhes de segurança.
+
+🎬 **[Vídeo demonstrativo (YouTube)](https://youtu.be/CI1G4RB9CEE)** — visão geral de 3 minutos do plugin ([também em inglês](https://youtu.be/toQr_tvsPro)).
 
 ### 🔒 Divulgação de Serviço de Terceiros
 
