@@ -396,7 +396,7 @@ class round_presenter {
             'showdefinition'        => false,
             'revealdefinition'      => '',
             'revealdefinitionlabel' => get_string('revealdefinitionlabel', 'mod_playerwords'),
-            'cooldownuntil'         => 0,
+            'cooldownremaining'     => 0,
             'cooldowntext'          => '',
             'cooldowncountdownlabel' => get_string('cooldowncountdownlabel', 'mod_playerwords'),
             'cooldownactive'        => false,
@@ -433,7 +433,7 @@ class round_presenter {
             'showdefinition'        => !empty($state['hint']),
             'revealdefinition'      => $state['hint'] ?? '',
             'revealdefinitionlabel' => $blank['revealdefinitionlabel'],
-            'cooldownuntil'         => $cooldownuntil,
+            'cooldownremaining'     => max(0, $cooldownuntil - time()),
             'cooldowntext'          => self::build_cooldown_text($cooldownuntil),
             'cooldowncountdownlabel' => $blank['cooldowncountdownlabel'],
             // Hides the new-round button for either reason: an active time-based

@@ -112,7 +112,7 @@ final class view_page_service_test extends \advanced_testcase {
         $this->assertTrue($ctx['hastargetword']);
         $this->assertTrue($ctx['showlobby']);
         $this->assertFalse($ctx['roundstarted']);
-        $this->assertSame(0, $pagedata['cooldownuntil']);
+        $this->assertSame(0, $pagedata['cooldownremaining']);
         $this->assertSame(0, $pagedata['timeleft']);
     }
 
@@ -155,7 +155,8 @@ final class view_page_service_test extends \advanced_testcase {
 
         $pagedata = view_page_service::build_page_data($cm, $instance, $context, $this->user->id);
 
-        $this->assertGreaterThan(0, $pagedata['cooldownuntil']);
+        $this->assertGreaterThan(0, $pagedata['cooldownremaining']);
+        $this->assertLessThan(DAYSECS, $pagedata['cooldownremaining']);
         $this->assertSame(0, $pagedata['timeleft']);
         $this->assertSame(0, $pagedata['timertotal']);
     }
@@ -350,7 +351,7 @@ final class view_page_service_test extends \advanced_testcase {
 
         $this->assertArrayHasKey('nogamewords', $ctx);
         $this->assertStringContainsString('1', $ctx['nogamewords']);
-        $this->assertSame(0, $pagedata['cooldownuntil']);
+        $this->assertSame(0, $pagedata['cooldownremaining']);
     }
 
     /**

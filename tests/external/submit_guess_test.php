@@ -235,7 +235,8 @@ final class submit_guess_test extends \advanced_testcase {
         $this->assertSame('boca', $data['roundresult']['revealword']);
         $this->assertTrue($data['roundresult']['showdefinition']);
         $this->assertSame('dica secreta', $data['roundresult']['revealdefinition']);
-        $this->assertGreaterThan(0, $data['roundresult']['cooldownuntil']);
+        $this->assertGreaterThan(0, $data['roundresult']['cooldownremaining']);
+        $this->assertLessThan(DAYSECS, $data['roundresult']['cooldownremaining']);
         // Regression guard: build_round_result_context() must keep returning exactly
         // the keys roundresult_structure() declares, or the external API silently
         // strips them on this dispatch path.

@@ -79,7 +79,7 @@ class view_page_service {
                 );
                 return [
                     'templatecontext'      => $templatectx + $rankingnotice,
-                    'cooldownuntil'        => round_service::compute_cooldown_until($instance, $userid),
+                    'cooldownremaining'    => round_service::compute_cooldown_remaining($instance, $userid),
                     'timeleft'             => 0,
                     'timertotal'           => 0,
                     'shouldautoshowintro'  => $shouldautoshowintro,
@@ -103,7 +103,7 @@ class view_page_service {
                 $templatectx['roundfinished'] = true;
                 return [
                     'templatecontext'      => $templatectx + $rankingnotice,
-                    'cooldownuntil'        => 0,
+                    'cooldownremaining'    => 0,
                     'timeleft'             => 0,
                     'timertotal'           => 0,
                     'shouldautoshowintro'  => $shouldautoshowintro,
@@ -130,7 +130,7 @@ class view_page_service {
 
         return [
             'templatecontext'      => $templatecontext + $rankingnotice,
-            'cooldownuntil'        => round_service::compute_cooldown_until($instance, $userid),
+            'cooldownremaining'    => round_service::compute_cooldown_remaining($instance, $userid),
             'timeleft'             => (int)($templatecontext['timeleft'] ?? 0),
             'timertotal'           => (int)$instance->timer_seconds,
             'shouldautoshowintro'  => $shouldautoshowintro,

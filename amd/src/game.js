@@ -379,11 +379,11 @@ const stopCountdown = () => {
  * Updates the cooldown countdown span every second until the timestamp is reached.
  *
  * @param {HTMLElement} el    The span element to update.
- * @param {number}      until Unix timestamp (seconds) when the cooldown ends.
+ * @param {number}      endsAt When the cooldown ends, in milliseconds of the clock of the device.
  * @param {number}      cmid  Course-module id used to build the reload URL.
  */
-const tickCountdown = (el, until, cmid) => {
-    const remaining = until - Math.floor(Date.now() / 1000);
+const tickCountdown = (el, endsAt, cmid) => {
+    const remaining = Math.ceil((endsAt - Date.now()) / 1000);
     if (remaining <= 0) {
         stopCountdown();
         window.location.href = `${Config.wwwroot}/mod/playerwords/view.php?id=${cmid}`;
@@ -399,23 +399,24 @@ const tickCountdown = (el, until, cmid) => {
     parts.push(`${String(m).padStart(2, '0')}m`);
     parts.push(`${String(s).padStart(2, '0')}s`);
     el.textContent = parts.join(' ');
-    cooldownHandle = window.setTimeout(() => tickCountdown(el, until, cmid), 1000);
+    cooldownHandle = window.setTimeout(() => tickCountdown(el, endsAt, cmid), 1000);
 };
 
 /**
  * (Re)starts the cooldown countdown if the element is present. Cancels any cooldown
  * tick already running first, so this is safe to call again after a round finishes.
  *
- * @param {number} until Unix timestamp when the cooldown ends.
+ * @param {number} seconds Seconds left of the cooldown. Not a timestamp: a device whose clock runs fast would see it
+ *     expire early and reload the page over and over.
  * @param {number} cmid  Course-module id used to build the reload URL.
  */
-const startCountdown = (until, cmid) => {
+const startCountdown = (seconds, cmid) => {
     stopCountdown();
     const el = document.getElementById('playerwords-cooldown-countdown');
-    if (!el || until <= 0) {
+    if (!el || seconds <= 0) {
         return;
     }
-    tickCountdown(el, until, cmid);
+    tickCountdown(el, Date.now() + (seconds * 1000), cmid);
 };
 
 /**
@@ -1004,8 +1005,8 @@ const showRoundResult = async(roundresult, cmid, timertotal) => {
     const {html, js} = await Templates.renderForPromise('mod_playerwords/round_result', roundresult);
     await Templates.replaceNode(playNode, html, js);
     initNewRound(cmid, timertotal);
-    if (roundresult.cooldownuntil > 0) {
-        startCountdown(roundresult.cooldownuntil, cmid);
+    if (roundresult.cooldownremaining > 0) {
+        startCountdown(roundresult.cooldownremaining, cmid);
     }
     const focusTarget = document.querySelector('#playerwords-round-result button, #playerwords-round-result a')
         ?? document.getElementById('playerwords-round-result');
@@ -1313,13 +1314,13 @@ const initPhysicalKeyboardCapture = () => {
 /**
  * Entry point called by view.php via $PAGE->requires->js_call_amd().
  *
- * @param {number} cooldownUntil Unix timestamp when the cooldown ends (0 = disabled).
+ * @param {number} cooldownRemaining Seconds left of the cooldown (0 = none).
  * @param {number} timeleft      Seconds remaining in the current round (0 = no timer).
  * @param {number} timertotal    Total seconds configured for the round (0 = no timer).
  * @param {number} cmid          Course-module id.
  * @param {boolean} shouldAutoShowIntro Whether to open the how-to-play modal once, automatically.
  */
-const init = (cooldownUntil, timeleft, timertotal, cmid, shouldAutoShowIntro) => {
+const init = (cooldownRemaining, timeleft, timertotal, cmid, shouldAutoShowIntro) => {
     initHelpModal(Boolean(shouldAutoShowIntro));
     initForfeit(cmid, timertotal || 0);
     initPhysicalKeyboardCapture();
@@ -1329,8 +1330,8 @@ const init = (cooldownUntil, timeleft, timertotal, cmid, shouldAutoShowIntro) =>
     if (timeleft > 0) {
         startTimer(timeleft, timertotal || 0, cmid);
     }
-    if (cooldownUntil > 0) {
-        startCountdown(cooldownUntil, cmid);
+    if (cooldownRemaining > 0) {
+        startCountdown(cooldownRemaining, cmid);
     }
     if (document.getElementById('playerwords-round-play')) {
         getActiveRowBoxes()[0]?.focus({preventScroll: true});

@@ -307,7 +307,7 @@ final class round_presenter_test extends \advanced_testcase {
         $this->assertSame('', $context['revealword']);
         $this->assertFalse($context['showdefinition']);
         $this->assertSame('', $context['revealdefinition']);
-        $this->assertSame(0, $context['cooldownuntil']);
+        $this->assertSame(0, $context['cooldownremaining']);
         $this->assertSame('', $context['roundsplayedlabel']);
     }
 
@@ -352,7 +352,8 @@ final class round_presenter_test extends \advanced_testcase {
         $this->assertSame('boca', $context['revealword']);
         $this->assertTrue($context['showdefinition']);
         $this->assertSame('segredo', $context['revealdefinition']);
-        $this->assertGreaterThan(time(), $context['cooldownuntil']);
+        $this->assertGreaterThan(0, $context['cooldownremaining']);
+        $this->assertLessThan(DAYSECS, $context['cooldownremaining']);
         $this->assertTrue($context['cooldownactive']);
         // Default max_rounds is 0 (unlimited), rendered as the infinity symbol.
         $this->assertSame("Rounds played: 1 / \u{221E}.", $context['roundsplayedlabel']);
@@ -678,7 +679,7 @@ final class round_presenter_test extends \advanced_testcase {
 
         $before = round_presenter::build_round_result_context($instance, $cm, $state, $user->id, true);
         $this->assertTrue($before['cooldownactive']);
-        $this->assertGreaterThan(time() + 3600, $before['cooldownuntil']);
+        $this->assertGreaterThan(3600, $before['cooldownremaining']);
 
         // The teacher disables the cooldown entirely.
         $DB->set_field('playerwords', 'cooldown_seconds', 0, ['id' => $instance->id]);
@@ -686,7 +687,7 @@ final class round_presenter_test extends \advanced_testcase {
 
         $after = round_presenter::build_round_result_context($instance, $cm, $state, $user->id, true);
         $this->assertFalse($after['cooldownactive']);
-        $this->assertSame(0, $after['cooldownuntil']);
+        $this->assertSame(0, $after['cooldownremaining']);
     }
 
     /** @var int|null Memoized PlayerHUD block instance ID for $this->course. */

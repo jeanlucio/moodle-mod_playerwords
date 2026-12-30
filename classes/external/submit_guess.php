@@ -184,7 +184,7 @@ class submit_guess extends external_api {
             'showdefinition'         => new external_value(PARAM_BOOL, 'Whether to show the definition/hint'),
             'revealdefinition'       => new external_value(PARAM_TEXT, 'Definition or hint, empty until finished'),
             'revealdefinitionlabel'  => new external_value(PARAM_TEXT, 'Label for the revealed definition'),
-            'cooldownuntil'          => new external_value(PARAM_INT, 'Cooldown expiry epoch, 0 if inactive'),
+            'cooldownremaining'      => new external_value(PARAM_INT, 'Seconds left of the cooldown, 0 if inactive'),
             'cooldowntext'           => new external_value(PARAM_TEXT, 'Formatted cooldown countdown text'),
             'cooldowncountdownlabel' => new external_value(PARAM_TEXT, 'Label for the cooldown countdown'),
             'cooldownactive'         => new external_value(PARAM_BOOL, 'Whether a cooldown is currently active'),
